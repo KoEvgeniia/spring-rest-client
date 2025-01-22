@@ -1,0 +1,32 @@
+services:
+  validator-service:
+    build:
+      context: ./validator-service
+    container_name: validator-service
+    restart: always
+    environment:
+      CARD_SERVICE_URL: "http://card-service:8081"
+      LUHN_SERVICE_URL: "http://luhn-service:8082"
+    ports:
+      - "8080:8080"
+    networks:
+      - spring-rest-client
+  card-service:
+    build:
+      context: ./card-service
+    ports:
+      - "8081:8081"
+    networks:
+      - spring-rest-client
+
+  luhn-service:
+    build:
+      context: ./luhn-service
+    ports:
+      - "8082:8082"
+    networks:
+      - spring-rest-client
+
+networks:
+  spring-rest-client:
+    driver: bridge
